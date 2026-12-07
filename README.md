@@ -69,16 +69,3 @@ Los conjuntos de datos utilizados en este repositorio provienen del **Portal Nac
 
 ---
 
-## 4. Arquitectura del Repositorio
-
-El repositorio está estructurado bajo principios de reproducibilidad científica en la nube. Los archivos CSV están alojados directamente en el directorio del proyecto para que el cuaderno de Google Colab pueda consumirlos mediante peticiones HTTP (`raw.githubusercontent.com`), eliminando la dependencia de rutas locales o cargas manuales:
-
-```text
-├── data/
-│   ├── Densidad_de_Cultivos_de_Coca.csv       # Datos censales de concentración de cultivos (SIMCI / ODC)
-│   ├── Erradicacion_de_Cultivos_Ilicitos.csv  # Registros operativos de erradicación estatal (MinDefensa)
-│   ├── Deteccion_de_Cultivos_de_Coca.csv      # Serie histórica de detección municipal
-│   └── Destruccion_de_Infraestructura.csv     # Datos complementarios de interdicción e infraestructura
-├── notebooks/
-│   └── Analisis_Cultivos_Coca.ipynb           # Cuaderno principal con ETL, EDA, cruces y modelado matemático
-└── README.md                                  # Documentación completa del proyecto
