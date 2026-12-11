@@ -1,4 +1,12 @@
-# Análisis de Detección y Erradicación de Cultivos de Coca en Colombia (2007–2024)
+# Un producto ilegal pero vital
+
+# Integrantes:
+1. Johan Andres Ospina Ospina
+2. Paulina Giraldo Ramirez
+3. Angela Fernanda Ordóñez Cerón
+
+
+## Análisis de Detección y Erradicación de Cultivos de Coca en Colombia (2007–2024)
 
 > **Nota sobre la evolución del proyecto:** El planteamiento inicial (*"Abandono estatal y expansión de cultivos de coca en Colombia"*) fue descartado debido a que la pregunta orientadora requería una respuesta cuantificable (un número, una fecha o un lugar específico). Por ello, el estudio se replanteó hacia un análisis comparativo entre las hectáreas detectadas y las erradicadas a nivel nacional y municipal.
 
