@@ -1,50 +1,57 @@
-# Abandono Estatal y Expansión de Cultivos de Coca en Colombia: Un Análisis Territorial, Estadístico y Matemático
+# Análisis de Detección y Erradicación de Cultivos de Coca en Colombia (2007–2024)
 
-Este repositorio contiene el desarrollo integral de un proyecto de **ciencia de datos y modelado matemático** implementado en **Google Colab**. A partir del procesamiento, depuración y cruce relacional de bases de datos oficiales del Estado colombiano, este estudio demuestra cuantitativamente cómo la ausencia o insuficiencia de intervención institucional —evaluada mediante las dinámicas de erradicación frente a la densidad de cultivos— influye directamente en el incremento, la resiembra y la consolidación territorial de los cultivos ilícitos de coca en los municipios más vulnerables del país.
+> **Nota sobre la evolución del proyecto:** El planteamiento inicial (*"Abandono estatal y expansión de cultivos de coca en Colombia"*) fue descartado debido a que la pregunta orientadora requería una respuesta cuantificable (un número, una fecha o un lugar específico). Por ello, el estudio se replanteó hacia un análisis comparativo entre las hectáreas detectadas y las erradicadas a nivel nacional y municipal.
 
 ---
 
 ## 📑 Tabla de Contenidos
 
-1. [Planteamiento del Problema y Tesis Central](#1-planteamiento-del-problema-y-tesis-central)
-2. [Marco Conceptual y Contexto Socio-Territorial en Colombia](#2-marco-conceptual-y-contexto-socio-territorial-en-colombia)
-3. [Fuentes Oficiales y Diccionario de Datos](#3-fuentes-oficiales-y-diccionario-de-datos)
-4. [Arquitectura del Repositorio](#4-arquitectura-del-repositorio)
-5. [Pipeline Técnico Detallado del Cuaderno en Google Colab](#5-pipeline-técnico-detallado-del-cuaderno-en-google-colab)
-6. [Hallazgos Principales e Interpretación Crítica](#6-hallazgos-principales-e-interpretación-crítica)
-7. [Limitaciones Metodológicas y Trabajo Futuro](#7-limitaciones-metodológicas-y-trabajo-futuro)
-8. [Guía de Ejecución y Reproducibilidad](#8-guía-de-ejecución-y-reproducibilidad)
-9. [Referencias Institucionales](#9-referencias-institucionales)
+1. [Planteamiento del Problema y Evolución del Proyecto](#1-planteamiento-del-problema-y-evolución-del-proyecto)
+2. [Estructura del Repositorio](#2-estructura-del-repositorio)
+3. [Metodología Aplicada](#3-metodología-aplicada)
+4. [Fuentes Oficiales y Diccionario de Datos](#4-fuentes-oficiales-y-diccionario-de-datos)
+5. [Alcance, Limitaciones y Autocrítica](#5-alcance-limitaciones-y-autocrítica)
 
 ---
 
-## 1. Planteamiento del Problema y Tesis Central
+## 1. Planteamiento del Problema y Evolución del Proyecto
 
-Históricamente, el abordaje institucional de los cultivos de uso ilícito en Colombia ha privilegiado estrategias reactivas centradas en la reducción forzada o manual del área sembrada, dejando en segundo plano las condiciones estructurales que empujan al campesinado hacia esta economía. En las regiones periféricas del país, la hoja de coca no surge únicamente por la presión de actores armados o redes de narcotráfico, sino como una **respuesta económica racional ante el abandono estatal**.
+### Planteamiento Inicial (Descartado)
+Originalmente, el proyecto buscaba responder a la pregunta: **¿Cómo influye el abandono estatal en Colombia en la siembra de coca como alternativa económica?** Bajo esta premisa, la propuesta contemplaba explorar los datos históricos, identificar los 20 municipios con mayor y menor registro de cultivos, focalizar el análisis en los dos casos más críticos (**Tumaco** y **Puerto Asís**) y cruzar sus series de detección y erradicación.
 
-* **Objetivo General:** Demostrar, mediante el análisis empírico y el modelado matemático de las bases oficiales de **densidad de cultivos de coca** y **erradicación**, cómo la baja, intermitente o decreciente presencia del Estado incentiva que las comunidades rurales cultiven y expandan la producción de coca como mecanismo de subsistencia.
-* **Hipótesis Central:** En los municipios donde la intervención operativa e institucional del Estado (medida a través de las hectáreas erradicadas) disminuye o resulta desproporcionadamente baja frente a la magnitud territorial del fenómeno, la densidad de los cultivos de coca experimenta un crecimiento sostenido y no lineal. Este comportamiento confirma que el vacío estatal actúa como catalizador directo de la expansión y persistencia del cultivo.
+### Replanteamiento Final
+Al verificar los requisitos de la guía —que exigían una pregunta con respuesta puntual basada en cifras, fechas o lugares—, reformulamos la pregunta principal a:
 
----
+> **¿Cómo cambia la cantidad de hectáreas erradicadas en función de las hectáreas detectadas?**
 
-## 2. Marco Conceptual y Contexto Socio-Territorial en Colombia
-
-Para interpretar correctamente los datos procesados en el cuaderno, el análisis parte de cuatro categorías fundamentales documentadas en la literatura sobre desarrollo rural y monitoreo de drogas en Colombia:
-
-1. **¿Qué representa el "Abandono Estatal" en los datos?**
-   El abandono estatal se manifiesta en dos dimensiones complementarias: una **dimensión estructural** (ausencia de vías terciarias, falta de acceso a créditos agrarios, carencia de bienes públicos, salud y educación) y una **dimensión operativa** (disminución o intermitencia de la presencia institucional en el territorio). En este proyecto, las series históricas de erradicación funcionan como un indicador directo de la presencia operativa del Estado en las zonas afectadas.
-2. **Racionalidad Económica en Zonas Aisladas:**
-   En municipios con alta ruralidad dispersa y desconexión vial, transportar productos agrícolas lícitos (como plátano, cacao, yuca o café) hacia los centros de consumo resulta financieramente inviable debido a los costos de flete. En contraste, la pasta base de coca posee una alta relación valor-peso, demanda garantizada en la misma finca y liquidez inmediata, convirtiéndose en el único sustento capaz de cubrir las necesidades básicas de las familias aisladas.
-3. **Densidad del Cultivo ($\text{ha/km}^2$) vs. Área Total Sembrada ($\text{ha}$):**
-   Mientras el área total indica la extensión bruta de coca, la **densidad de cultivo** mide la concentración espacial del fenómeno por kilómetro cuadrado. Una alta densidad revela la formación de **enclaves productivos consolidados**, donde toda la dinámica económica, social y territorial gira alrededor del cultivo ilícito ante la inexistencia de una economía legal alternativa.
-4. **El "Efecto Globo" y la Resiembra:**
-   Cuando el Estado realiza operativos esporádicos de erradicación sin acompañar el territorio con inversión social ni presencia permanente, los cultivos se desplazan hacia zonas más profundas (deforestación y frontera agrícola) o son resembrados en pocos meses, anulando el efecto de la intervención inicial.
+Aunque la reestructuración se realizó en la etapa final del desarrollo, los cuadernos documentan tanto la exploración inicial a escala nacional y municipal (con énfasis en Tumaco y Puerto Asís) como los intentos de ajustar los modelos y gráficas a la nueva pregunta.
 
 ---
 
-## 3. Fuentes Oficiales y Diccionario de Datos
+## 2. Estructura del Repositorio
 
-Los conjuntos de datos utilizados en este repositorio provienen del **Portal Nacional de Datos Abiertos de Colombia (`datos.gov.co`)**, consolidados a partir de los reportes oficiales del **Observatorio de Drogas de Colombia (ODC)** del Ministerio de Justicia y del Derecho, el **Sistema Integrado de Monitoreo de Cultivos Ilícitos (SIMCI)** de la Oficina de las Naciones Unidas contra la Droga y el Delito (**UNODC**), y el **Ministerio de Defensa Nacional** (Fuerza Pública y Policía Antinarcóticos).
+El repositorio contiene tres cuadernos de Google Colab que reflejan la evolución del trabajo:
+
+* **`Cuaderno_Master.ipynb`:** Contiene la consolidación principal de limpieza de datos, exploración general y análisis comparativo hasta el punto en que se identificó la necesidad de replantear la pregunta.
+* **`Cuaderno_Enfoque_1.ipynb` / `Cuaderno_Enfoque_2.ipynb`:** Cuadernos complementarios donde se adaptó el procesamiento, las gráficas de cruce y las conclusiones a la pregunta final sobre la relación entre detección y erradicación.
+
+---
+
+## 3. Metodología Aplicada
+
+El flujo de trabajo desarrollado en los cuadernos comprende las siguientes etapas:
+
+1. **Ingesta y limpieza de datos:** Carga de bases oficiales, estandarización de tipos de datos, filtrado por cultivo (`COCA`) y consolidación de series anuales.
+2. **Formulación de hipótesis:** Planteamiento de predicciones iniciales sobre el comportamiento histórico y territorial de los cultivos.
+3. **Análisis nacional:** Cruce histórico entre hectáreas detectadas y erradicadas a lo largo del periodo de estudio.
+4. **Análisis territorial y casos de estudio:** Identificación de los municipios con mayor y menor afectación, profundizando en el comportamiento de **Tumaco (Nariño)** y **Puerto Asís (Putumayo)**.
+5. **Síntesis y conclusiones:** Evaluación de la relación entre detección y erradicación a partir de las métricas y visualizaciones obtenidas.
+
+---
+
+## 4. Fuentes Oficiales y Diccionario de Datos
+
+Los conjuntos de datos utilizados provienen del **Portal Nacional de Datos Abiertos de Colombia (`datos.gov.co`)**, consolidados a partir de reportes del **Observatorio de Drogas de Colombia (ODC)** del Ministerio de Justicia y del Derecho, el **Sistema Integrado de Monitoreo de Cultivos Ilícitos (SIMCI)** de **UNODC**, y el **Ministerio de Defensa Nacional**.
 
 ### Conjuntos de Datos Integrados
 
@@ -64,8 +71,13 @@ Los conjuntos de datos utilizados en este repositorio provienen del **Portal Nac
 | `MUNICIPIO` | `string` | Texto estandarizado | Nombre oficial del municipio analizado. |
 | `ANIO` | `int` | Año calendario (`YYYY`) | Periodo anual de corte censal o reporte operativo (serie histórica analizada entre 2007 y 2024). |
 | `TIPO DE CULTIVO` | `string` | Categoría nominal | Clasificación del cultivo ilícito intervenido (`COCA`, `AMAPOLA`, `MARIHUANA`). Filtrado exclusivamente a `COCA`. |
-| `HECTAREAS_ERRADICADAS` | `float` | Hectáreas ($\text{ha}$) | Variable independiente ($x$). Mide la magnitud de la intervención estatal operativa en el territorio. |
-| `DENSIDAD_COCA` / `AREA_COCA` | `float` | $\text{ha/km}^2$ o $\text{ha}$ | Variable dependiente ($y$). Mide la intensidad y expansión del cultivo de coca en el municipio. |
+| `HECTAREAS_ERRADICADAS` | `float` | Hectáreas ($\text{ha}$) | Mide la magnitud de la intervención estatal operativa en el territorio. |
+| `DENSIDAD_COCA` / `AREA_COCA` | `float` | $\text{ha/km}^2$ o $\text{ha}$ | Mide la intensidad y expansión del cultivo de coca en el municipio. |
 
 ---
 
+## 5. Alcance, Limitaciones y Autocrítica
+
+* **Desviación respecto a la guía:** Reconocemos con transparencia que el desarrollo del proyecto se inclinó hacia un análisis exploratorio descriptivo (centrado en visualizar el panorama nacional y los casos de Tumaco y Puerto Asís) más que en responder estrictamente a la estructura esperada inicialmente.
+* **Varianza en los datos:** En ciertos periodos se observa una alta dispersión entre las hectáreas detectadas y las erradicadas, lo que limita el ajuste de algunos modelos y exige cautela al interpretar las gráficas.
+* **Balance del trabajo:** Si bien el procesamiento, limpieza y visualización de las bases oficiales representa un esfuerzo técnico significativo, asumimos que el enfoque se desvió del objetivo original al priorizar la exploración general de datos sobre la pregunta específica solicitada.
